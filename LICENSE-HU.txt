@@ -2,7 +2,7 @@
 
 **1.0 verzió – 2026. december**
 
-Copyright © 2026 [A neved]. Minden jog fenntartva.
+Copyright © 2026 Alexander-KI-BOT. Minden jog fenntartva.
 
 ## 1. Licenctípus
 
