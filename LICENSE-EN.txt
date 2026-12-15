@@ -2,7 +2,7 @@
 
 **Version 1.0 – December 2026**
 
-Copyright © 2026 [Dein Name]. All rights reserved.
+Copyright © 2026 Alexander-KI-BOT. All rights reserved.
 
 ## 1. License Type
 
