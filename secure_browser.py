@@ -12,7 +12,7 @@ Sicherer Mini-Browser (PyQt6 + Chromium/QtWebEngine)
 
 Installation:  pip install -U PyQt6 PyQt6-WebEngine
 Start:         python secure_browser.py
-Falls websiten flackert:  python secure_browser.py --software
+Falls websiten flackert wegen GPU:  python secure_browser.py --software
 
 Ordner-Inhalt (alles im selben Ordner, läuft unter Windows/Linux/macOS):
     secure_browser.py
