@@ -1,0 +1,81 @@
+# SECURE BROWSER – MAGÁNHASZNÁLATI BARÁTI LICENC (PFL)
+
+**1.0 verzió – 2026. december**
+
+Copyright © 2026 [A neved]. Minden jog fenntartva.
+
+## 1. Licenctípus
+
+A Secure Browser egy zárt forráskódú, ingyenesen használható szoftver (Freeware), amely kizárólag magáncélú, nem kereskedelmi használatra biztosított azoknak a személyeknek, akiknek a fejlesztő személyesen engedélyezte a használatot.
+
+A szoftver ingyenes. Megvásárlás vagy előfizetés nem szükséges.
+
+## 2. Jogosult felhasználók
+
+A Secure Browser használatára kizárólag az alábbi személyek jogosultak:
+
+- A fejlesztő.
+- Azok a barátok és ismerősök, akiknek a fejlesztő személyesen engedélyezte a használatot.
+
+Ez az engedély személyhez kötött, korlátozott és nem ruházható át.
+
+A szoftver nyilvános terjesztése vagy korlátozás nélküli továbbadása nem engedélyezett.
+
+## 3. Korlátozások
+
+A fejlesztő előzetes írásbeli engedélye nélkül a felhasználók nem jogosultak:
+
+- A szoftver értékesítésére vagy kereskedelmi terjesztésére.
+- A szoftver nyilvános közzétételére vagy továbbterjesztésére.
+- Az eredeti szoftver tulajdonjogának vagy szerzőségének sajátként történő feltüntetésére.
+- A szerzői jogi megjegyzések vagy licencinformációk eltávolítására.
+- A szoftver visszafejtésére, dekompilálására vagy saját tulajdonú komponenseinek kinyerésére, kivéve, ha ezt az alkalmazandó jogszabályok megengedik.
+- A szoftver kereskedelmi termék vagy szolgáltatás részeként történő felhasználására.
+
+## 4. Módosítások
+
+A felhasználók a Secure Browser módosított változatait a fejlesztő írásbeli engedélye nélkül nem terjeszthetik.
+
+## 5. Harmadik féltől származó komponensek
+
+A Secure Browser harmadik féltől származó szoftvereket is használ, beleértve a PyQt6 és a QtWebEngine komponenseket.
+
+Ezekre a komponensekre továbbra is a saját licencfeltételeik és szerzői jogaik vonatkoznak. Ez a licenc nem írja felül és nem helyettesíti a harmadik felek licencfeltételeiből eredő kötelezettségeket.
+
+## 6. Garanciakizárás
+
+A Secure Browser „JELEN ÁLLAPOTÁBAN” (AS IS), kifejezett vagy hallgatólagos garancia nélkül kerül rendelkezésre bocsátásra.
+
+Bár a szoftver biztonsági funkciókat tartalmaz, a fejlesztő nem garantál teljes védelmet a rosszindulatú programokkal, követéssel, biztonsági résekkel, adathalászattal vagy más biztonsági fenyegetésekkel szemben.
+
+A felhasználók saját felelősségükre használják a szoftvert, és maguk felelnek saját biztonságukért.
+
+## 7. Felelősség korlátozása
+
+A jogszabályok által megengedett mértékben a fejlesztő nem vállal felelősséget a szoftver használatából vagy használhatatlanságából eredő károkért.
+
+A kötelező jogszabályi igények és jogok változatlanul érvényben maradnak.
+
+## 8. A használati engedély megszüntetése
+
+A fejlesztő visszavonhatja az egyes felhasználók használati engedélyét, amennyiben megsértik a jelen licenc feltételeit.
+
+A visszavonást követően a felhasználónak abba kell hagynia a szoftver használatát, és törölnie kell a meglévő példányait.
+
+## 9. Szerzői jog és tulajdonjog
+
+A Secure Browser eredeti forráskódjához, kialakításához és saját fejlesztésű komponenseihez fűződő minden jog a fejlesztőt illeti meg, a harmadik felek jogainak figyelembevételével.
+
+Ez a licenc nem ruház át semmilyen tulajdonjogot.
+
+## 10. Alkalmazandó jog
+
+A jelen licencre a Németországi Szövetségi Köztársaság joga az irányadó.
+
+A kötelező fogyasztóvédelmi jogszabályok rendelkezései változatlanul érvényben maradnak.
+
+---
+
+**Secure Browser – Privát szoftver. Megbízható felhasználók. Kereskedelmi terjesztés nélkül.**
+
+Copyright © 2026 [A neved]. Minden jog fenntartva.

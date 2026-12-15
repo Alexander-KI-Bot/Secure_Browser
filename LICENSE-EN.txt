@@ -1,0 +1,81 @@
+# SECURE BROWSER – PRIVATE FRIENDS LICENSE (PFL)
+
+**Version 1.0 – December 2026**
+
+Copyright © 2026 [Dein Name]. All rights reserved.
+
+## 1. License Type
+
+Secure Browser is proprietary freeware provided exclusively for private, non-commercial use by individuals personally authorized by the developer.
+
+The software is free of charge. No purchase or subscription is required.
+
+## 2. Authorized Users
+
+Permission to use Secure Browser is granted exclusively to:
+
+- The developer.
+- Friends and acquaintances personally authorized by the developer.
+
+This permission is personal, limited and non-transferable.
+
+Public distribution or unrestricted sharing is not permitted.
+
+## 3. Restrictions
+
+Without prior written permission from the developer, users may not:
+
+- Sell or commercially distribute the software.
+- Publish or redistribute the software publicly.
+- Claim ownership or authorship of the original software.
+- Remove copyright notices or license information.
+- Reverse engineer, decompile or attempt to extract proprietary components, except where applicable law permits this.
+- Use the software as part of a commercial product or service.
+
+## 4. Modifications
+
+Users are not permitted to distribute modified versions of Secure Browser without the developer's written authorization.
+
+## 5. Third-Party Components
+
+Secure Browser uses third-party software, including PyQt6 and QtWebEngine.
+
+These components remain subject to their respective licenses and copyright notices. This license does not override or replace any third-party license obligations.
+
+## 6. Disclaimer of Warranty
+
+Secure Browser is provided "AS IS", without any warranty, express or implied.
+
+Although the software includes security-related features, the developer does not guarantee complete protection against malware, tracking, exploits, phishing or other security threats.
+
+Users are responsible for their own security and use of the software.
+
+## 7. Limitation of Liability
+
+To the extent permitted by applicable law, the developer shall not be liable for damages arising from the use or inability to use this software.
+
+Mandatory statutory rights remain unaffected.
+
+## 8. Termination
+
+The developer may revoke an individual user's permission to use the software if the terms of this license are violated.
+
+Upon termination, the user must stop using and delete their copies of the software.
+
+## 9. Copyright and Ownership
+
+All rights to the original Secure Browser source code, design and original components remain with the developer, subject to applicable third-party rights.
+
+No ownership rights are transferred through this license.
+
+## 10. Applicable Law
+
+This license is intended to be governed by the laws of the Federal Republic of Germany.
+
+Mandatory applicable consumer protection laws remain unaffected.
+
+---
+
+**Secure Browser – Private Software. Trusted Users. No Commercial Distribution.**
+
+Copyright © 2026 [Dein Name]. All rights reserved.

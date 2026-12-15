@@ -1,0 +1,67 @@
+# SECURE BROWSER – PRIVATE-FREUNDE-LIZENZ (PFL)
+
+**Version 1.0 – Dezember 2026**
+
+Copyright © 2026 [Dein Name]. Alle Rechte vorbehalten.
+
+## 1. Lizenztyp
+
+Secure Browser ist eine proprietäre Freeware, die ausschließlich für die private, nicht kommerzielle Nutzung durch Personen bereitgestellt wird, denen der Entwickler persönlich eine Nutzungserlaubnis erteilt hat.
+
+Die Software ist kostenlos. Es ist weder ein Kauf noch ein Abonnement erforderlich.
+
+## 2. Nutzungsberechtigte Personen
+
+Die Nutzungserlaubnis für Secure Browser gilt ausschließlich für:
+
+- Den Entwickler.
+- Freunde und Bekannte, denen der Entwickler persönlich die Erlaubnis erteilt hat.
+
+Diese Erlaubnis ist persönlich, beschränkt und nicht übertragbar.
+
+Eine öffentliche Verbreitung oder uneingeschränkte Weitergabe ist nicht gestattet.
+
+## 3. Einschränkungen
+
+Ohne vorherige schriftliche Zustimmung des Entwicklers ist es Nutzern untersagt:
+
+- Die Software zu verkaufen oder kommerziell zu vertreiben.
+- Die Software öffentlich zu veröffentlichen oder weiterzuverbreiten.
+- Eigentum oder Urheberschaft an der Originalsoftware zu beanspruchen.
+- Urheberrechtshinweise oder Lizenzinformationen zu entfernen.
+- Die Software zurückzuentwickeln, zu dekompilieren oder zu versuchen, proprietäre Komponenten zu extrahieren, soweit dies nicht durch geltendes Recht erlaubt ist.
+- Die Software als Bestandteil eines kommerziellen Produkts oder Dienstes zu verwenden.
+
+## 4. Änderungen
+
+Nutzer dürfen keine veränderten Versionen von Secure Browser ohne schriftliche Genehmigung des Entwicklers verbreiten.
+
+## 5. Komponenten von Drittanbietern
+
+Secure Browser verwendet Software von Drittanbietern, darunter PyQt6 und QtWebEngine.
+
+Diese Komponenten unterliegen weiterhin ihren jeweiligen Lizenzen und Urheberrechten. Diese Lizenz ersetzt oder überschreibt keine Verpflichtungen aus den Lizenzen der Drittanbieter.
+
+## 6. Gewährleistungsausschluss
+
+Secure Browser wird „WIE BESEHEN“ (AS IS) und ohne ausdrückliche oder stillschweigende Garantie bereitgestellt.
+
+Obwohl die Software sicherheitsbezogene Funktionen enthält, garantiert der Entwickler keinen vollständigen Schutz vor Schadsoftware, Tracking, Sicherheitslücken, Phishing oder anderen Sicherheitsbedrohungen.
+
+Die Nutzer sind selbst für ihre Sicherheit und die Verwendung der Software verantwortlich.
+
+## 7. Haftungsbeschränkung
+
+Soweit gesetzlich zulässig, haftet der Entwickler nicht für Schäden, die aus der Nutzung oder der Unmöglichkeit der Nutzung dieser Software entstehen.
+
+Zwingende gesetzliche Ansprüche und Rechte bleiben unberührt.
+
+## 8. Beendigung der Nutzungserlaubnis
+
+Der Entwickler kann die Nutzungserlaubnis einer einzelnen Person widerrufen, wenn gegen die Bedingungen dieser Lizenz verstoßen wird.
+
+Nach dem Widerruf muss der Nutzer die Verwendung der Software einstellen und seine vorhandenen Kopien löschen.
+
+## 9. Urheberrecht und Eigentum
+
+Alle Rechte am ursprünglichen Qu
