@@ -17,6 +17,7 @@ Falls websiten flackert wegen GPU:  python secure_browser.py --software
 Ordner-Inhalt (alles im selben Ordner, läuft unter Windows/Linux/macOS):
     secure_browser.py
     secure_browser.jpeg   <- Fenster-Icon + Hintergrund der Startseite
+    browser_setting.json
 """
 
 import base64
