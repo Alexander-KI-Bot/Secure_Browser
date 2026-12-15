@@ -62,13 +62,13 @@ Der Entwickler kann die Nutzungserlaubnis einer einzelnen Person widerrufen, wen
 
 Nach dem Widerruf muss der Nutzer die Verwendung der Software einstellen und seine vorhandenen Kopien löschen.
 
-9. Urheberrecht und Eigentum
+## 9. Urheberrecht und Eigentum
 
 Alle Rechte am ursprünglichen Quellcode, Design und an den selbst entwickelten Komponenten von Secure Browser verbleiben beim Entwickler, vorbehaltlich der Rechte Dritter.
 
 Durch diese Lizenz werden keine Eigentumsrechte übertragen.
 
-10. Anwendbares Recht
+## 10. Anwendbares Recht
 
 Diese Lizenz unterliegt dem Recht der Bundesrepublik Deutschland.
 
