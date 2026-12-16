@@ -10,14 +10,18 @@ Sicherer Mini-Browser (PyQt6 + Chromium/QtWebEngine)
         Downloads: Jeder Download braucht deine Bestätigung.
         Navigation: Nur http und https sind erlaubt.
 
-Installation:  pip install -U PyQt6 PyQt6-WebEngine
+Installation:  
+    pip install -U PyQt6 PyQt6-WebEngine
+    pip install pytest
+
 Start:         python secure_browser.py
-Falls websiten flackert wegen GPU:  python secure_browser.py --software
+Falls website flackert wegen GPU:  python secure_browser.py --software
 
 Ordner-Inhalt (alles im selben Ordner, läuft unter Windows/Linux/macOS):
     secure_browser.py
     secure_browser.jpeg   <- Fenster-Icon + Hintergrund der Startseite
-    browser_setting.json
+    security.py
+    browser_settings.json
 """
 
 import base64
@@ -28,6 +32,9 @@ from functools import lru_cache
 from pathlib import Path
 from string import Template
 from urllib.parse import quote_plus
+
+import security
+import settings_ui
 
 from PyQt6.QtCore import (QBuffer, QByteArray, QIODevice, QLibraryInfo, QLocale, QSize, Qt,
                           QTranslator, QUrl)
@@ -394,11 +401,9 @@ QToolButton#tabclose:hover { background:$press; }
 
 
 # ----------------------------------------------------------------- Profil / Seite
-def make_profile() -> QWebEngineProfile:
-    profile = QWebEngineProfile("privat")
+def make_profile(settings: dict) -> QWebEngineProfile:
+    profile = QWebEngineProfile(QApplication.instance())   # ohne Name = Off-the-Record
     profile.setHttpAcceptLanguage(accept_language())
-    profile.setPersistentCookiesPolicy(QWebEngineProfile.PersistentCookiesPolicy.NoPersistentCookies)
-    profile.setHttpCacheType(QWebEngineProfile.HttpCacheType.MemoryHttpCache)
     s = profile.settings()
     A = QWebEngineSettings.WebAttribute
     s.setAttribute(A.PluginsEnabled, False)
@@ -407,27 +412,19 @@ def make_profile() -> QWebEngineProfile:
     s.setAttribute(A.AllowRunningInsecureContent, False)
     s.setAttribute(A.ScreenCaptureEnabled, False)
     s.setAttribute(A.JavascriptCanAccessClipboard, False)
-    profile.downloadRequested.connect(on_download)
+    security.harden(profile, settings)
+    profile.downloadRequested.connect(security.handle_download)
     return profile
-
-
-def on_download(download):
-    path, _ = QFileDialog.getSaveFileName(None, tr("dl_title"), download.downloadFileName())
-    if not path:
-        download.cancel()
-        return
-    p = Path(path)
-    download.setDownloadDirectory(str(p.parent))
-    download.setDownloadFileName(p.name)
-    download.accept()
 
 
 class SecurePage(QWebEnginePage):
     def __init__(self, profile, browser):
         super().__init__(profile, browser)
         self.browser = browser
+        self.internal = False   # nächste Navigation ist eine eigene Seite
+        self.blocked = False
         if hasattr(self, "permissionRequested"):
-            self.permissionRequested.connect(lambda perm: perm.deny())
+            self.permissionRequested.connect(lambda perm: security.ask_permission(browser, perm))
         else:
             self.featurePermissionRequested.connect(
                 lambda url, feat: self.setFeaturePermission(
@@ -436,7 +433,7 @@ class SecurePage(QWebEnginePage):
 
     def on_cert_error(self, error):
         error.rejectCertificate()
-        print("Zertifikatsfehler:", error.url().toString(), error.description())
+        security.log("Zertifikatsfehler", error.url())
         QMessageBox.warning(
             self.browser, tr("cert_title"),
             f"{tr('cert_text')}\n{error.url().host()}\n\n{error.description()}")
@@ -447,10 +444,15 @@ class SecurePage(QWebEnginePage):
     def createWindow(self, _type):
         return self.browser.add_tab().page()
 
+    def load_html(self, html):
+        self.internal = True
+        self.setHtml(html, QUrl("about:blank"))
+
     def acceptNavigationRequest(self, url, nav_type, is_main_frame):
-        if is_main_frame and url.scheme() in ("file", "javascript"):
-            return False
-        return super().acceptNavigationRequest(url, nav_type, is_main_frame)
+        allowed = security.check_navigation(self, url, is_main_frame)
+        if is_main_frame:
+            self.blocked = not allowed
+        return allowed and super().acceptNavigationRequest(url, nav_type, is_main_frame)
 
 
 # ----------------------------------------------------------------- Tab-Leiste mit "+"
@@ -524,9 +526,12 @@ class Browser(QMainWindow):
         self.setWindowTitle("Secure Browser")
         self.setWindowIcon(make_app_icon())
         self.resize(1280, 800)
-        self.profile = make_profile()
-        self._start_cache = {}
         self.settings = load_settings()
+        security.apply_proxy(self.settings)
+        self.profile = make_profile(self.settings)
+        self.http_allowed = set()
+        security.on_event(lambda text: self.statusBar().showMessage(text, 5000))
+        self._start_cache = {}
         self.theme = self.settings.get("theme", "dark")
         self.lock_state = "search"
         self.nav_actions = {}
@@ -578,6 +583,7 @@ class Browser(QMainWindow):
 
         for key, slot in (("Ctrl+T", lambda: self.add_tab(start=True)),
                           ("Ctrl+W", lambda: self.close_tab(self.tabs.currentIndex())),
+                          ("Ctrl+Shift+Del", security.clear_log),
                           ("Ctrl+L", lambda: (self.urlbar.setFocus(), self.urlbar.selectAll()))):
             act = QAction(self)
             act.setShortcut(QKeySequence(key))
@@ -586,6 +592,16 @@ class Browser(QMainWindow):
 
         self.apply_theme(self.theme)
         self.add_tab(start=True)
+        settings_ui.install(self)
+
+    def closeEvent(self, e):
+        security.wipe(self.profile)
+        while self.tabs.count():            # Seiten vor dem Profil freigeben
+            w = self.tabs.widget(0)
+            self.tabs.removeTab(0)
+            w.page().deleteLater()
+            w.deleteLater()
+        super().closeEvent(e)
 
     # --- Theme
     def toggle_theme(self):
@@ -601,7 +617,7 @@ class Browser(QMainWindow):
         for i in range(self.tabs.count()):          # offene Startseiten im neuen Look
             v = self.tabs.widget(i)
             if getattr(v, "is_start", False):
-                v.setHtml(self.start_page(), QUrl("about:blank"))
+                v.page().load_html(self.start_page())
         self.setStyleSheet(STYLE.substitute(c))
         for icon_name, act in self.nav_actions.items():
             act.setIcon(svg_icon(icon_name, c["icon"]))
@@ -646,7 +662,7 @@ class Browser(QMainWindow):
 
     def go_home(self):
         self.view().is_start = True
-        self.view().setHtml(self.start_page(), QUrl("about:blank"))
+        self.view().page().load_html(self.start_page())
 
     def add_tab(self, url=None, start=False):
         view = QWebEngineView()
@@ -674,7 +690,7 @@ class Browser(QMainWindow):
         view.is_start = False
         if start:
             view.is_start = True
-            view.setHtml(self.start_page(), QUrl("about:blank"))
+            view.page().load_html(self.start_page())
         elif url:
             view.setUrl(url)
         return view
@@ -711,8 +727,8 @@ class Browser(QMainWindow):
             self.set_lock(state)
 
     def on_loaded(self, ok, view):
-        if not ok:
-            view.setHtml(
+        if not ok and not view.page().blocked:
+            view.page().load_html(
                 f"<body style='font-family:sans-serif'><h2>{tr('err_title')}</h2>"
                 f"<p>{tr('err_text')}</p></body>")
 
@@ -738,10 +754,6 @@ class Browser(QMainWindow):
             url = QUrl("https://" + text)
         else:
             url = QUrl(text)
-        if url.scheme() == "http":
-            r = QMessageBox.question(self, tr("insecure_title"), tr("insecure_text"))
-            if r != QMessageBox.StandardButton.Yes:
-                url.setScheme("https")
         self.view().setUrl(url)
 
 
@@ -778,6 +790,7 @@ if __name__ == "__main__":
         except Exception:
             pass
     configure_rendering()
+    security.keep_sandbox()
     app = QApplication(sys.argv)
     install_qt_translations(app)
     app.setStyle("Fusion")  # einheitliches Aussehen auf allen Systemen

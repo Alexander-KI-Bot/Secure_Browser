@@ -32,6 +32,7 @@ Sicherheitsfunktionen:
 
 Installation:
     pip install -U PyQt6 PyQt6-WebEngine
+    pip install pytest
 
 Start:
     python secure_browser.py
@@ -90,6 +91,7 @@ Security features:
 
 Installation:
     pip install -U PyQt6 PyQt6-WebEngine
+    pip install pytest
 
 Start:
     python secure_browser.py
@@ -148,6 +150,7 @@ Biztonsági funkciók:
 
 Telepítés:
     pip install -U PyQt6 PyQt6-WebEngine
+    pip install pytest
 
 Indítás:
     python secure_browser.py

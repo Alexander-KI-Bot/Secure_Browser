@@ -16,6 +16,7 @@ Sicherer Mini-Browser (PyQt6 + Chromium/QtWebEngine)
 
 Installation:  
     pip install -U PyQt6 PyQt6-WebEngine
+    pip install pytest
 
 Start:         
     python secure_browser.py
